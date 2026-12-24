@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квиз «Монетика»: проверь себя</title>
+<style>
+  :root { --bg:#06130f; --card:#0c1f1a; --card2:#102a23; --line:rgba(255,255,255,.1); --text:#eafff6; --muted:#8fb3a5; --accent:#34d399; --accent2:#10b981; --red:#f87171; --amber:#fbbf24; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--text); background: radial-gradient(900px 600px at 85% 0%, rgba(16,185,129,.22), transparent 60%), radial-gradient(700px 500px at 0% 100%, rgba(59,130,246,.14), transparent 60%), var(--bg); display: flex; justify-content: center; padding: 24px 14px 48px; }
+  .wrap { width: 100%; max-width: 660px; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .logo { width: 46px; height: 46px; border-radius: 13px; background: linear-gradient(135deg, #10b981, #34d399); color: #04221a; font-weight: 900; font-size: 23px; display: flex; align-items: center; justify-content: center; }
+  .brand b { font-size: 19px; } .brand span { display: block; color: var(--muted); font-size: 13px; margin-top: 1px; }
+  .card { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line); border-radius: 22px; padding: 24px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  .topline { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  .bar { height: 8px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 20px; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #10b981, #34d399); transition: width .35s ease; }
+  h1 { font-size: 26px; line-height: 1.22; margin-bottom: 18px; letter-spacing: -.3px; }
+  .intro p { color: var(--muted); font-size: 15.5px; line-height: 1.55; margin-bottom: 18px; }
+  .btn { appearance: none; border: 0; cursor: pointer; font: inherit; font-weight: 700; padding: 14px 22px; border-radius: 14px; background: linear-gradient(135deg, #10b981, #34d399); color: #04221a; font-size: 16px; transition: transform .12s ease, filter .12s ease; }
+  .btn:hover { filter: brightness(1.06); } .btn:active { transform: scale(.98); }
+  .btn-ghost { background: rgba(255,255,255,.07); color: var(--text); border: 1px solid var(--line); }
+  .opts { display: grid; gap: 10px; }
+  .opt { text-align: left; width: 100%; font: inherit; color: var(--text); background: rgba(255,255,255,.045); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 15.5px; line-height: 1.4; cursor: pointer; display: flex; gap: 12px; align-items: flex-start; transition: background .15s, border-color .15s, transform .1s; }
+  .opt:hover:not(:disabled) { background: rgba(255,255,255,.09); border-color: rgba(52,211,153,.5); }
+  .opt:disabled { cursor: default; }
+  .opt .k { flex: 0 0 26px; height: 26px; border-radius: 8px; background: rgba(255,255,255,.09); color: var(--muted); font-weight: 700; font-size: 13.5px; display: flex; align-items: center; justify-content: center; }
+  .opt.correct { border-color: rgba(52,211,153,.8); background: rgba(16,185,129,.16); }
+  .opt.correct .k { background: rgba(52,211,153,.3); color: #a7f3d0; }
+  .opt.wrong { border-color: rgba(248,113,113,.7); background: rgba(239,68,68,.12); }
+  .opt.wrong .k { background: rgba(248,113,113,.3); color: #fecaca; }
+  .expl { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; color: #c8e6da; }
+  .expl b { color: var(--accent); }
+  .foot-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .result h1 { margin-bottom: 6px; }
+  .score-big { font-size: 58px; font-weight: 800; letter-spacing: -1px; background: linear-gradient(135deg, #34d399, #a7f3d0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .result .sub { color: var(--muted); font-size: 15.5px; line-height: 1.55; margin: 8px 0 16px; }
+  .share { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(16,185,129,.1); border: 1px dashed rgba(52,211,153,.45); font-size: 14px; color: #bdebd9; line-height: 1.5; }
+  .note { margin-top: 16px; color: #7d9a8f; font-size: 12.5px; line-height: 1.5; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo">М</div>
+    <div><b>Монетика</b><span>Квиз: проверь себя · заработок, налоги, безопасность</span></div>
+  </div>
+  <div class="card" id="card"></div>
+  <div class="note">Не является индивидуальной налоговой или инвестиционной консультацией. Материал для самообразования.</div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var QUESTIONS = [
+    { q: 'Самозанятый получил 50 000 ₽ от компании. Какой налог НПД он заплатит до применения вычета?', o: ['2 000 ₽', '3 000 ₽', '5 000 ₽', '0 ₽'], a: 1, e: 'С оплат от компаний и ИП ставка НПД — 6%. 50 000 × 6% = 3 000 ₽. Вычет 10 000 ₽ может уменьшить сумму, пока не закончится.' },
+    { q: 'Какой годовой лимит дохода для самозанятого (НПД)?', o: ['1,2 млн ₽', '2,4 млн ₽', '5 млн ₽', '10 млн ₽'], a: 1, e: 'Лимит — 2,4 млн ₽ в год. Если превысили, нужно переходить на другой налоговый режим.' },
+    { q: '«Работа 2 часа в день, 100 000 ₽ в месяц, без опыта и вложений». Что это чаще всего?', o: ['Выгодный оффер, надо успеть', 'Стажировка в крупной компании', 'Признак развода или пирамиды', 'Обычная зарплата фрилансера'], a: 2, e: 'Конкретная большая сумма без опыта и вложений + торопят — классический признак развода. Спросите себя: кто и за что здесь реально платит?' },
+    { q: 'Ставка НПД с оплат от физлиц:', o: ['4%', '6%', '13%', '15%'], a: 0, e: 'С физлиц — 4%, с компаний и ИП — 6%.' },
+    { q: 'Вам предлагают «работу», но сначала просят оплатить «доступ к платформе». Что делать?', o: ['Оплатить, пока есть места', 'Отказаться и проверить компанию', 'Попросить скидку', 'Оплатить с другой карты'], a: 1, e: 'Оплата вперёд за доступ к работе — красный флаг. Проверьте реквизиты, договор, отзывы; не переводите деньги на карту физлица или криптокошелёк.' },
+    { q: 'Верно ли, что 1000 подписчиков — это стабильные 100 000 ₽ в месяц?', o: ['Да, так всегда', 'Нет: это лишь размер аудитории', 'Да, если купить подписчиков', 'Да, если писать каждый день'], a: 1, e: '1000 подписчиков — это размер аудитории, а не доход. На старте чаще 0–5 000 ₽; доход зависит от ниши, доверия и продукта.' },
+    { q: 'Какой способ заработать с ИИ законный и честный?', o: ['Накрутка лайков и подписчиков', 'Массовый спам в комментариях', 'Наборы промптов под конкретную задачу', 'Продажа баз данных клиентов'], a: 2, e: 'Наборы промптов под узкую задачу (и мини-услуги с результатом) — законный вариант. Накрутка, спам и торговля персональными данными нарушают правила площадок и закон.' },
+    { q: 'Что нужно рекламе в России, кроме честного описания?', o: ['Ничего, если это ваш блог', 'Маркировка «Реклама» и идентификатор erid', 'Только хэштег #реклама', 'Разрешение подписчиков'], a: 1, e: 'Реклама и платные интеграции должны быть помечены «Реклама» и идентификатором erid через ОРД; за отсутствие маркировки предусмотрены штрафы.' }
+  ];
+
+  var state = { idx: 0, score: 0, answered: false, finished: false };
+  var card = document.getElementById('card');
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function renderIntro() {
+    card.innerHTML =
+      '<div class="intro">' +
+        '<div class="topline"><span>Квиз · 8 вопросов</span><span>≈ 3 минуты</span></div>' +
+        '<h1>Проверьте себя: налоги, заработок и безопасность</h1>' +
+        '<p>8 коротких вопросов о самозанятости, честных цифрах и признаках развода. После каждого ответа — пояснение. В конце — ваш результат и звание.</p>' +
+        '<button class="btn" id="startBtn" type="button">Начать квиз →</button>' +
+        '<div class="share" style="margin-top:18px">Поделитесь результатом с друзьями и напишите в комментариях, сколько набрали. А если хотите бесплатный шаблон контент-плана — напишите «ПЛАН» в сообщения сообщества «Монетика».</div>' +
+      '</div>';
+    document.getElementById('startBtn').onclick = function () { state = { idx: 0, score: 0, answered: false, finished: false }; renderQuestion(); };
+  }
+
+  function renderQuestion() {
+    var q = QUESTIONS[state.idx];
+    var t = state.idx / QUESTIONS.length * 100;
+    var html = '<div class="topline"><span>Вопрос ' + (state.idx + 1) + ' из ' + QUESTIONS.length + '</span><span>Счёт: ' + state.score + '</span></div>' +
+      '<div class="bar"><i style="width:' + t + '%"></i></div>' +
+      '<h1>' + esc(q.q) + '</h1>' +
+      '<div class="opts">';
+    q.o.forEach(function (o, i) {
+      html += '<button class="opt" type="button" data-i="' + i + '"><span class="k">' + 'АБВГ'[i] + '</span><span>' + esc(o) + '</span></button>';
+    });
+    html += '</div><div id="after"></div>';
+    card.innerHTML = html;
+    Array.prototype.forEach.call(card.querySelectorAll('.opt'), function (b) {
+      b.onclick = function () { answer(parseInt(b.getAttribute('data-i'), 10)); };
+    });
+  }
+
+  function answer(i) {
+    if (state.answered) return;
+    state.answered = true;
+    var q = QUESTIONS[state.idx];
+    var ok = i === q.a;
+    if (ok) state.score++;
+    Array.prototype.forEach.call(card.querySelectorAll('.opt'), function (b) {
+      var bi = parseInt(b.getAttribute('data-i'), 10);
+      b.disabled = true;
+      if (bi === q.a) b.classList.add('correct');
+      else if (bi === i) b.classList.add('wrong');
+    });
+    var after = document.getElementById('after');
+    after.innerHTML = '<div class="expl"><b>' + (ok ? 'Верно! ' : 'Не совсем. ') + '</b>' + esc(q.e) + '</div>' +
+      '<div class="foot-actions"><button class="btn" type="button" id="nextBtn">' + (state.idx < QUESTIONS.length - 1 ? 'Следующий вопрос →' : 'Показать результат →') + '</button></div>';
+    document.getElementById('nextBtn').onclick = function () {
+      if (state.idx < QUESTIONS.length - 1) { state.idx++; state.answered = false; renderQuestion(); }
+      else { state.finished = true; renderResult(); }
+    };
+  }
+
+  function rank(score) {
+    if (score >= 8) return 'Финансовый гуру';
+    if (score >= 6) return 'Уверенный пользователь';
+    if (score >= 4) return 'Начинающий';
+    return 'Есть куда расти';
+  }
+
+  function renderResult() {
+    var n = QUESTIONS.length, s = state.score, pct = Math.round(s / n * 100);
+    var html = '<div class="result">' +
+      '<div class="topline"><span>Результат</span><span>' + pct + '%</span></div>' +
+      '<div class="score-big">' + s + ' / ' + n + '</div>' +
+      '<h1>' + rank(s) + '</h1>' +
+      '<div class="sub">' + (s >= 6 ? 'Отличный результат — вы хорошо понимаете, как считать налоги и не попадаться на уловки.' : 'Некоторые темы стоит повторить: перечитайте посты сообщества о налогах самозанятых, честных цифрах и признаках развода.') + '</div>' +
+      '<div class="foot-actions">' +
+        '<button class="btn" type="button" id="againBtn">Пройти ещё раз</button>' +
+        '<button class="btn btn-ghost" type="button" id="copyBtn">Скопировать результат</button>' +
+      '</div>' +
+      '<div class="share" id="shareBox">Я прошёл квиз «Монетики» и набрал ' + s + ' из ' + n + ' (' + pct + '%). Проверь себя: налоги, заработок и безопасность.</div>' +
+    '</div>';
+    card.innerHTML = html;
+    document.getElementById('againBtn').onclick = renderIntro;
+    document.getElementById('copyBtn').onclick = function () {
+      var text = 'Я прошёл квиз «Монетики» и набрал ' + s + ' из ' + n + ' (' + pct + '%). Проверь себя: налоги, заработок и безопасность. Сообщество ВКонтакте: vk.ru/monetika_ai';
+      var btn = this;
+      var done = function () { btn.textContent = 'Скопировано ✓'; setTimeout(function () { btn.textContent = 'Скопировать результат'; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { window.prompt('Скопируйте текст:', text); });
+      } else { window.prompt('Скопируйте текст:', text); }
+    };
+  }
+
+  renderIntro();
+})();
+</script>
+</body>
+</html>
