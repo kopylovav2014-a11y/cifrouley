@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькуляторы «Цифроулея» — стоимость часа и налог НПД</title>
+<meta name="description" content="Два бесплатных калькулятора для фрилансера и самозанятого: рассчитайте стоимость своего часа и налог НПД 4–6% с учётом вычета 10 000 ₽.">
+<meta name="theme-color" content="#07111f">
+<link rel="canonical" href="https://cifrouley.ru/calc.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307111f'/%3E%3Cpath d='M32 8 52 20v24L32 56 12 44V20Z' fill='%23ffb020'/%3E%3Cpath d='M32 16 45 24v16L32 48 19 40V24Z' fill='%23081424'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='900' font-size='26' fill='%23fff3cc'%3E%D0%A6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="hub.css">
+<style>
+.calc-card{padding:24px}
+.calc-card h2{font-size:clamp(22px,2.6vw,28px)}
+.field{margin-top:14px}
+.field label{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700;color:#d7e5f2;margin-bottom:6px}
+.field label output{color:var(--amber2)}
+.field .hint{font-size:12px;color:var(--dim);margin-top:5px}
+.result-box{margin-top:18px;border-radius:18px;padding:18px;background:linear-gradient(135deg,rgba(255,176,32,.16),rgba(45,212,191,.09));border:1px solid rgba(255,209,102,.26)}
+.result-box .label{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:#ffd98a;font-weight:800}
+.result-box .big{font-size:clamp(32px,5vw,44px);font-weight:900;letter-spacing:-1px;color:#fff7e3;line-height:1.1;margin:3px 0}
+.result-box .sub{color:#d7e5f2;font-size:13.5px}
+.breakdown{margin-top:10px;display:grid;gap:5px;font-size:13.5px;color:#dce8f2}
+.breakdown div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(255,255,255,.1);padding-bottom:4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips button{border:1px solid var(--line);background:var(--panel);color:#d7e5f2;border-radius:999px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.chips button:hover{border-color:rgba(255,176,32,.5);background:var(--panel2)}
+.warn{margin-top:12px;border-radius:14px;padding:11px 13px;font-size:13px;border:1px solid rgba(255,107,107,.35);background:rgba(255,107,107,.1);color:#ffd9d9;display:none}
+.warn.show{display:block}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="hex" aria-hidden="true"><span>Ц</span></span><span>Цифроулей</span></a>
+    <nav class="nav" aria-label="Навигация">
+      <a href="/">Главная</a>
+      <a href="games.html">Игры</a>
+      <a href="interactive.html">Интерактив</a>
+      <a class="active" href="calc.html">Калькуляторы</a>
+      <a href="guides.html">Гиды</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">Инструменты · считают в браузере</div>
+    <h1>Посчитайте <em>свою ставку</em> и налог</h1>
+    <p class="lead">Два простых калькулятора без регистрации: стоимость часа фрилансера и налог НПД 4–6% с учётом вычета. Данные никуда не отправляются — всё считается прямо на этой странице.</p>
+  </section>
+
+  <section class="sec">
+    <div class="grid g2">
+      <div class="card calc-card">
+        <span class="tag">Фриланс</span>
+        <h2>Сколько стоит ваш час?</h2>
+        <p class="small" style="margin-top:5px">Формула: желаемый доход в месяц ÷ оплачиваемые часы в месяц.</p>
+        <div class="field">
+          <label for="income">Желаемый доход в месяц <output id="incomeOut">80 000 ₽</output></label>
+          <input type="range" id="income" min="20000" max="300000" step="5000" value="80000">
+        </div>
+        <div class="chips">
+          <button type="button" data-income="60000" data-hours="120">60 000 ₽ / 120 ч</button>
+          <button type="button" data-income="100000" data-hours="160">100 000 ₽ / 160 ч</button>
+          <button type="button" data-income="150000" data-hours="120">150 000 ₽ / 120 ч</button>
+        </div>
+        <div class="field">
+          <label for="hours">Оплачиваемые часы в месяц <output id="hoursOut">120 ч</output></label>
+          <input type="range" id="hours" min="20" max="240" step="5" value="120">
+          <div class="hint">Реально оплачивается не всё время: часть уходит на переписку, правки и поиск клиентов.</div>
+        </div>
+        <div class="result-box">
+          <div class="label">Ставка до налогов</div>
+          <div class="big" id="rateOut">667 ₽/час</div>
+          <div class="sub" id="rateSub">Это минимум, чтобы выйти на желаемый доход.</div>
+          <div class="breakdown">
+            <div><span>С резервом на налог 6%</span><b id="rateTaxOut">710 ₽/час</b></div>
+            <div><span>Если оплачивается только 60% времени</span><b id="rateRealOut">1 111 ₽/час</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card calc-card">
+        <span class="tag teal">Самозанятые</span>
+        <h2>Калькулятор налога НПД</h2>
+        <p class="small" style="margin-top:5px">Ставки: 4% с физлиц, 6% с компаний и ИП. Вычет уменьшает налог, пока не закончится.</p>
+        <div class="field">
+          <label for="phys">Доход от физлиц, ₽/мес</label>
+          <input type="number" id="phys" min="0" step="1000" value="60000" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="comp">Доход от компаний и ИП, ₽/мес</label>
+          <input type="number" id="comp" min="0" step="1000" value="40000" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="deduct">Остаток налогового вычета, ₽</label>
+          <input type="number" id="deduct" min="0" max="10000" step="500" value="10000" inputmode="numeric">
+          <div class="hint">Стартовый вычет — 10 000 ₽. Он уменьшает уже рассчитанный налог.</div>
+        </div>
+        <div class="result-box">
+          <div class="label">Налог к уплате за месяц</div>
+          <div class="big" id="taxOut">0 ₽</div>
+          <div class="sub" id="taxSub">Доход 100 000 ₽ · вычет 10 000 ₽ полностью покрывает налог</div>
+          <div class="breakdown" id="taxBreak"></div>
+        </div>
+        <div class="warn" id="limitWarn">Доход превышает годовой лимит НПД 2,4 млн ₽ (если такой доход будет каждый месяц). При превышении право на НПД теряется — нужна консультация специалиста.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="grid g2">
+      <div class="card">
+        <h3>Как пользоваться результатом</h3>
+        <ul class="clean">
+          <li>Ставка — ориентир для переговоров, а не гарантия дохода.</li>
+          <li>Добавьте резерв на налоги, технику, рекламу и «тихие» месяцы.</li>
+          <li>Если часов меньше, чем планировали, ставка автоматически растёт.</li>
+          <li>Налог НПД считается по доходам, а не по часам.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Что дальше</h3>
+        <p>Проверьте себя в <a href="interactive.html" style="color:var(--amber2);font-weight:700;text-decoration:none">интерактивном видео</a>, поиграйте в <a href="scam-game.html" style="color:var(--amber2);font-weight:700;text-decoration:none">«Развод или нет?»</a> и загляните в <a href="guides.html" style="color:var(--amber2);font-weight:700;text-decoration:none">гиды</a>.</p>
+        <div class="note" style="margin-top:12px">Калькуляторы образовательные и не учитывают вашу индивидуальную ситуацию. Это не налоговая консультация; проверяйте актуальные правила и лимиты.</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>© 2026 Цифроулей · честные разборы без сказок</div>
+    <div class="links"><a href="/">Главная</a><a href="games.html">Игры</a><a href="interactive.html">Интерактив</a><a href="guides.html">Гиды</a></div>
+  </div>
+</footer>
+<script>
+(function(){
+  function fmt(n){ return Math.round(n).toLocaleString('ru-RU'); }
+  var income = document.getElementById('income'), hours = document.getElementById('hours');
+  var incomeOut = document.getElementById('incomeOut'), hoursOut = document.getElementById('hoursOut');
+  function calcRate(){
+    var inc = Number(income.value), h = Math.max(1, Number(hours.value));
+    incomeOut.textContent = fmt(inc) + ' ₽';
+    hoursOut.textContent = h + ' ч';
+    var rate = inc / h;
+    document.getElementById('rateOut').textContent = fmt(rate) + ' ₽/час';
+    document.getElementById('rateSub').textContent = 'Это минимум, чтобы выйти на ' + fmt(inc) + ' ₽ в месяц при ' + h + ' оплачиваемых часах.';
+    document.getElementById('rateTaxOut').textContent = fmt(rate / 0.94) + ' ₽/час';
+    document.getElementById('rateRealOut').textContent = fmt(rate / 0.6) + ' ₽/час';
+  }
+  income.addEventListener('input', calcRate);
+  hours.addEventListener('input', calcRate);
+  document.querySelectorAll('.chips button').forEach(function(b){
+    b.addEventListener('click', function(){
+      income.value = b.dataset.income; hours.value = b.dataset.hours; calcRate();
+    });
+  });
+  calcRate();
+
+  var phys = document.getElementById('phys'), comp = document.getElementById('comp'), deduct = document.getElementById('deduct');
+  function num(el, max){ var v = Number(String(el.value).replace(',', '.')); if(!isFinite(v) || v < 0) v = 0; if(max && v > max) v = max; return v; }
+  function calcTax(){
+    var p = num(phys), c = num(comp), d = num(deduct, 10000);
+    var taxP = p * 0.04, taxC = c * 0.06, base = taxP + taxC;
+    var used = Math.min(d, base), tax = Math.max(0, base - used);
+    document.getElementById('taxOut').textContent = fmt(tax) + ' ₽';
+    document.getElementById('taxSub').textContent = 'Доход ' + fmt(p + c) + ' ₽ · на руки останется ' + fmt(p + c - tax) + ' ₽';
+    document.getElementById('taxBreak').innerHTML =
+      '<div><span>С физлиц 4%</span><span>' + fmt(taxP) + ' ₽</span></div>' +
+      '<div><span>С компаний 6%</span><span>' + fmt(taxC) + ' ₽</span></div>' +
+      '<div><span>Вычет использован</span><span>−' + fmt(used) + ' ₽</span></div>' +
+      '<div><span>Остаток вычета</span><span>' + fmt(Math.max(0, d - used)) + ' ₽</span></div>';
+    var w = document.getElementById('limitWarn');
+    if((p + c) * 12 > 2400000) w.classList.add('show'); else w.classList.remove('show');
+  }
+  [phys, comp, deduct].forEach(function(el){ el.addEventListener('input', calcTax); });
+  calcTax();
+})();
+</script>
+</body>
+</html>

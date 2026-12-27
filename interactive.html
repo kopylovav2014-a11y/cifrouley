@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Интерактивные видео «Цифроулея» — смотри и выбирай</title>
+<meta name="description" content="Интерактивные видео «Цифроулея»: смотрите короткий разбор и отвечайте на вопросы прямо во время видео. Три эпизода: развод или нет, мифы о самозанятости, ошибки нейросетей.">
+<meta name="theme-color" content="#07111f">
+<link rel="canonical" href="https://cifrouley.ru/interactive.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307111f'/%3E%3Cpath d='M32 8 52 20v24L32 56 12 44V20Z' fill='%23ffb020'/%3E%3Cpath d='M32 16 45 24v16L32 48 19 40V24Z' fill='%23081424'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='900' font-size='26' fill='%23fff3cc'%3E%D0%A6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="hub.css">
+<style>
+.ep-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px}
+.ep-tab{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:14px;padding:11px 15px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;display:flex;gap:8px;align-items:center;transition:border-color .15s,background .15s,transform .12s}
+.ep-tab:hover{background:var(--panel2);border-color:rgba(255,176,32,.45);transform:translateY(-1px)}
+.ep-tab.active{border-color:rgba(255,176,32,.75);background:rgba(255,176,32,.13);color:#ffe4ad}
+.ep-tab small{color:var(--dim);font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px;align-items:start}
+.phone{position:relative;width:100%;max-width:420px;aspect-ratio:9/16;background:#02060c;border-radius:26px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.phone video{width:100%;height:100%;object-fit:contain;display:block;background:#02060c}
+.overlay{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center;padding:16px;background:linear-gradient(180deg,rgba(3,9,18,.18),rgba(3,9,18,.88) 55%,rgba(3,9,18,.97));backdrop-filter:blur(2px)}
+.overlay.show{display:flex}
+.overlay-center{align-items:center;text-align:center;background:rgba(3,9,18,.82)}
+.panel{width:100%;background:rgba(9,22,38,.92);border:1px solid rgba(255,209,102,.3);border-radius:20px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.overlay-center .panel{border-color:rgba(255,209,102,.25)}
+.panel .qnum{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--amber2);margin-bottom:5px}
+.panel h3{font-size:17px;line-height:1.35;font-weight:800;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;padding:12px 13px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.055);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:rgba(255,176,32,.55);background:rgba(255,255,255,.09)}
+.opt.correct{border-color:rgba(45,212,191,.8);background:rgba(45,212,191,.15);color:#c6fff8}
+.opt.wrong{border-color:rgba(255,107,107,.8);background:rgba(255,107,107,.13);color:#ffd6d6}
+.opt:disabled{cursor:default}
+.why{display:none;margin-top:11px;font-size:13.5px;color:#e9e1cf;line-height:1.45}
+.why.show{display:block}
+.overlay .btn{margin-top:12px;width:100%}
+.big-play{width:74px;height:74px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--amber),var(--amber2));color:var(--dark);font-size:26px;cursor:pointer;box-shadow:0 14px 36px rgba(255,176,32,.35);display:grid;place-items:center;margin:0 auto 10px}
+.side .card{padding:18px}
+.side h2{font-size:24px;margin-bottom:6px}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.pill{font-size:12px;font-weight:700;color:#d7e5f2;background:var(--panel);border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.score-line{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:13.5px;color:var(--muted)}
+.score-line b{color:var(--amber2);font-size:16px}
+.steps{display:grid;gap:6px;margin-top:10px}
+.step{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--dim)}
+.step i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);flex:0 0 8px}
+.step.done{color:#9ff7ec}.step.done i{background:var(--teal)}
+.result-stats{display:flex;gap:12px;justify-content:center;margin:12px 0}
+.result-stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-width:96px}
+.result-stat b{display:block;font-size:22px;color:var(--amber2)}
+.result-stat span{font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
+.link-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media (max-width:860px){.stage{grid-template-columns:1fr}.phone{margin:0 auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="hex" aria-hidden="true"><span>Ц</span></span><span>Цифроулей</span></a>
+    <nav class="nav" aria-label="Навигация">
+      <a href="/">Главная</a>
+      <a href="games.html">Игры</a>
+      <a class="active" href="interactive.html">Интерактив</a>
+      <a href="calc.html">Калькуляторы</a>
+      <a href="guides.html">Гиды</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">Новый формат · смотри и выбирай</div>
+    <h1>Интерактивные <em>видео-разборы</em></h1>
+    <p class="lead">Видео само останавливается в ключевой момент и задаёт вопрос. Выберите ответ — получите объяснение и продолжите просмотр. В конце — счёт. Три эпизода, работает на телефоне и компьютере.</p>
+  </section>
+
+  <div class="ep-tabs" id="tabs" role="tablist" aria-label="Эпизоды"></div>
+
+  <section class="stage" aria-label="Плеер">
+    <div class="phone" id="phone">
+      <video id="video" playsinline preload="metadata" controls></video>
+      <div class="overlay overlay-center" id="startOverlay">
+        <div>
+          <button class="big-play" id="startBtn" aria-label="Запустить видео">▶</button>
+          <div style="font-weight:800;font-size:15px">Запустить интерактив</div>
+          <div class="small" style="margin-top:3px">Будут паузы с вопросами</div>
+        </div>
+      </div>
+      <div class="overlay" id="qOverlay">
+        <div class="panel">
+          <div class="qnum" id="qNum"></div>
+          <h3 id="qText"></h3>
+          <div id="qOpts"></div>
+          <div class="why" id="qWhy"></div>
+          <button class="btn btn-primary btn-sm" id="resumeBtn" style="display:none">Продолжить ▶</button>
+        </div>
+      </div>
+      <div class="overlay overlay-center" id="endOverlay">
+        <div class="panel">
+          <div class="kicker" style="margin-bottom:2px">Эпизод завершён</div>
+          <h3 id="endTitle" style="margin-bottom:2px"></h3>
+          <div class="result-stats">
+            <div class="result-stat"><b id="endScore">0/3</b><span>баллы</span></div>
+            <div class="result-stat"><b id="endRank">—</b><span>результат</span></div>
+          </div>
+          <p class="small" id="endMsg" style="margin-bottom:4px"></p>
+          <div class="link-row" style="justify-content:center">
+            <button class="btn btn-primary btn-sm" id="replayBtn">↻ Ещё раз</button>
+            <button class="btn btn-ghost btn-sm" id="nextEpBtn">Следующий эпизод →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="card">
+        <span class="tag teal">Интерактивное видео</span>
+        <h2 id="epTitle"></h2>
+        <p id="epDesc"></p>
+        <div class="meta-row">
+          <span class="pill" id="epDur">~40 сек</span>
+          <span class="pill" id="epQ">3 вопроса</span>
+          <span class="pill">Без регистрации</span>
+        </div>
+        <div class="score-line"><span>Ваш счёт</span><b id="scoreNow">0 / 0</b></div>
+        <div class="steps" id="steps"></div>
+        <div class="note" style="margin-top:14px">Если видео не загрузилось или вы хотите пересмотреть — нажмите «Запустить интерактив». Вопросы появляются автоматически.</div>
+        <div class="link-row">
+          <a class="btn btn-ghost btn-sm" href="games.html">🎮 Другие игры</a>
+          <a class="btn btn-ghost btn-sm" href="guides.html">📚 Гиды</a>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="sec">
+    <div class="grid g3">
+      <div class="card"><div class="icon">🕵️</div><h3>Развод или нет?</h3><p>3 вопроса до оплаты: кто платит, что обещают, куда переводить.</p></div>
+      <div class="card"><div class="icon teal">🧾</div><h3>Мифы о самозанятости</h3><p>Ставки НПД, лимит 2,4 млн, вычет и зачем нужен чек.</p></div>
+      <div class="card"><div class="icon">🤖</div><h3>Нейросеть ошибается</h3><p>3 привычки: проверять цифры, просить источник, добавлять опыт.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>© 2026 Цифроулей · честные разборы без сказок</div>
+    <div class="links"><a href="/">Главная</a><a href="games.html">Игры</a><a href="calc.html">Калькуляторы</a><a href="guides.html">Гиды</a></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var EP = [
+    {
+      id:'scam', tab:'Развод или нет?', src:'media/interactive-8.mp4', dur:'0:44',
+      title:'Развод или нет? 3 вопроса до оплаты',
+      desc:'Короткий разбор о том, как отличить пирамиду и обман от нормальной сделки. Видео остановится три раза и проверит ваши решения.',
+      qs:[
+        {time:16.0, q:'Доход зависит только от приглашённых друзей. Это…', opts:['Нормальная партнёрская программа','Тревожный признак развода'], a:1, why:'Если платят не за работу или продукт, а за приглашённых, — это похоже на сетевую пирамиду.'},
+        {time:25.0, q:'«Гарантированный доход без опыта и риска» — это…', opts:['Повод насторожиться','Обычное дело'], a:0, why:'Гарантировать высокий доход без риска никто не может. Это классический крючок мошенников.'},
+        {time:35.8, q:'Что проверить до перевода денег?', opts:['Только отзывы в интернете','Договор, реквизиты и продавца'], a:1, why:'Отзывы легко накрутить. Документы, реквизиты и понятный договор — минимум перед оплатой.'}
+      ]
+    },
+    {
+      id:'myths', tab:'Мифы о самозанятости', src:'media/interactive-9.mp4', dur:'0:48',
+      title:'Самозанятость: 3 мифа',
+      desc:'Проверьте, что вы точно знаете про НПД: ставки 4% и 6%, годовой лимит, налоговый вычет и чек.',
+      qs:[
+        {time:15.8, q:'Ставка НПД с оплат от компаний и ИП?', opts:['4%','6%'], a:1, why:'С физлиц — 4%, с компаний и ИП — 6%.'},
+        {time:26.2, q:'Годовой лимит дохода на НПД?', opts:['1,2 млн ₽','2,4 млн ₽'], a:1, why:'Лимит — 2,4 млн ₽ в год. При превышении право на НПД теряется.'},
+        {time:37.9, q:'Зачем самозанятому чек?', opts:['Подтверждает доход и защищает обе стороны','Это просто формальность'], a:0, why:'Чек из «Мой налог» подтверждает сделку и доход, помогает и покупателю, и продавцу.'}
+      ]
+    },
+    {
+      id:'ai', tab:'Нейросеть ошибается', src:'media/interactive-10.mp4', dur:'0:37',
+      title:'Нейросеть ошибается: 3 привычки',
+      desc:'Три простые привычки, которые спасают от галлюцинаций и ошибок ИИ в текстах и расчётах.',
+      qs:[
+        {time:13.5, q:'Что делать с цифрами, которые выдала нейросеть?', opts:['Сверить с первоисточником','Переписать как есть'], a:0, why:'Суммы, даты и проценты нейросеть может придумать. Сверяйте с первоисточником.'},
+        {time:21.0, q:'Источник не назван. Это значит…', opts:['Точно правда','Повод считать ответ черновиком'], a:1, why:'Без источника ответ — черновик, который нужно проверять.'},
+        {time:29.2, q:'Чего нейросеть точно не знает?', opts:['Вашей ниши, клиентов и реальных условий','Правил русского языка'], a:0, why:'Контекст вашего бизнеса и клиентов знаете только вы — добавляйте свой опыт.'}
+      ]
+    }
+  ];
+  var tabs = document.getElementById('tabs'), video = document.getElementById('video');
+  var startOverlay = document.getElementById('startOverlay'), startBtn = document.getElementById('startBtn');
+  var qOverlay = document.getElementById('qOverlay'), endOverlay = document.getElementById('endOverlay');
+  var qNum = document.getElementById('qNum'), qText = document.getElementById('qText'), qOpts = document.getElementById('qOpts'), qWhy = document.getElementById('qWhy'), resumeBtn = document.getElementById('resumeBtn');
+  var scoreNow = document.getElementById('scoreNow'), stepsEl = document.getElementById('steps');
+  var epTitle = document.getElementById('epTitle'), epDesc = document.getElementById('epDesc'), epDur = document.getElementById('epDur'), epQ = document.getElementById('epQ');
+  var cur = 0, score = 0, answered = [], activeQ = -1, started = false, ended = false;
+  var best = {};
+  try { best = JSON.parse(localStorage.getItem('cifrouley_interactive_best') || '{}'); } catch(e) { best = {}; }
+
+  function renderTabs(){
+    tabs.innerHTML = '';
+    EP.forEach(function(ep, i){
+      var b = document.createElement('button');
+      b.className = 'ep-tab' + (i === cur ? ' active' : '');
+      b.type = 'button'; b.setAttribute('role','tab'); b.setAttribute('aria-selected', i === cur ? 'true' : 'false');
+      b.innerHTML = '<span>' + (i+1) + '. ' + ep.tab + '</span><small>' + ep.dur + '</small>';
+      b.addEventListener('click', function(){ loadEp(i); });
+      tabs.appendChild(b);
+    });
+  }
+  function renderMeta(){
+    var ep = EP[cur];
+    epTitle.textContent = ep.title; epDesc.textContent = ep.desc; epDur.textContent = '~' + (ep.dur === '0:44' ? '44' : ep.dur === '0:48' ? '48' : '37') + ' сек'; epQ.textContent = ep.qs.length + ' вопроса';
+    stepsEl.innerHTML = '';
+    ep.qs.forEach(function(q, i){
+      var d = document.createElement('div');
+      d.className = 'step' + (answered[i] === true ? ' done' : '');
+      d.innerHTML = '<i></i><span>Вопрос ' + (i+1) + ': ' + (answered[i] === true ? 'отвечен' : answered[i] === false ? 'с ошибкой' : 'впереди') + '</span>';
+      stepsEl.appendChild(d);
+    });
+    var total = ep.qs.length;
+    var done = answered.filter(function(x){ return x !== undefined; }).length;
+    scoreNow.textContent = done ? (score + ' / ' + total) : '0 / ' + total;
+  }
+  function resetState(){
+    score = 0; answered = []; activeQ = -1; started = false; ended = false;
+    qOverlay.classList.remove('show'); endOverlay.classList.remove('show');
+    startOverlay.classList.add('show');
+    try { video.pause(); } catch(e) {}
+  }
+  function loadEp(i){
+    cur = i; video.pause();
+    resetState();
+    video.src = EP[cur].src; video.load();
+    renderTabs(); renderMeta();
+    try { history.replaceState(null, '', 'interactive.html?ep=' + EP[cur].id); } catch(e) {}
+  }
+  function start(){
+    started = true; startOverlay.classList.remove('show');
+    video.play().catch(function(){});
+  }
+  function showQuestion(qi){
+    var ep = EP[cur], q = ep.qs[qi];
+    activeQ = qi;
+    try { video.pause(); } catch(e) {}
+    qNum.textContent = 'Вопрос ' + (qi+1) + ' из ' + ep.qs.length;
+    qText.textContent = q.q;
+    qWhy.className = 'why'; qWhy.textContent = '';
+    resumeBtn.style.display = 'none';
+    qOpts.innerHTML = '';
+    q.opts.forEach(function(opt, oi){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = opt;
+      b.addEventListener('click', function(){ answer(qi, oi, b); });
+      qOpts.appendChild(b);
+    });
+    qOverlay.classList.add('show');
+  }
+  function answer(qi, oi, btn){
+    if(activeQ !== qi) return;
+    var q = EP[cur].qs[qi];
+    var ok = oi === q.a;
+    if(answered[qi] === undefined){ if(ok) score++; answered[qi] = ok; }
+    var btns = qOpts.querySelectorAll('.opt');
+    btns.forEach(function(b, i){
+      b.disabled = true;
+      if(i === q.a) b.classList.add('correct');
+      else if(i === oi) b.classList.add('wrong');
+    });
+    qWhy.textContent = (ok ? 'Верно! ' : 'Не совсем. ') + q.why;
+    qWhy.className = 'why show';
+    resumeBtn.style.display = 'inline-flex';
+    activeQ = -1;
+    renderMeta();
+  }
+  function resume(){
+    qOverlay.classList.remove('show');
+    if(ended) return;
+    video.play().catch(function(){});
+  }
+  function finish(){
+    ended = true; activeQ = -1;
+    try { video.pause(); } catch(e) {}
+    var total = EP[cur].qs.length;
+    var key = EP[cur].id;
+    if(!best[key] || score > best[key]){ best[key] = score; try { localStorage.setItem('cifrouley_interactive_best', JSON.stringify(best)); } catch(e){} }
+    document.getElementById('endTitle').textContent = EP[cur].title;
+    document.getElementById('endScore').textContent = score + ' / ' + total;
+    var rank = score === total ? '🏆 Точно!' : score >= total - 1 ? '👍 Хорошо' : '📚 Есть над чем поработать';
+    document.getElementById('endRank').textContent = rank;
+    document.getElementById('endMsg').textContent = score === total ? 'Вы ответили на все вопросы верно. Попробуйте следующий эпизод!' : 'Можно пересмотреть видео и попробовать ещё раз — вопросы те же, зато запомнится лучше.';
+    document.getElementById('nextEpBtn').style.display = (cur < EP.length - 1) ? 'inline-flex' : 'none';
+    endOverlay.classList.add('show');
+  }
+  video.addEventListener('timeupdate', function(){
+    if(!started || ended || activeQ !== -1) return;
+    var ep = EP[cur];
+    for(var i = 0; i < ep.qs.length; i++){
+      if(answered[i] === undefined && video.currentTime >= ep.qs[i].time){
+        showQuestion(i); return;
+      }
+    }
+  });
+  video.addEventListener('ended', function(){ if(started) finish(); });
+  startBtn.addEventListener('click', start);
+  resumeBtn.addEventListener('click', resume);
+  document.getElementById('replayBtn').addEventListener('click', function(){ loadEp(cur); });
+  document.getElementById('nextEpBtn').addEventListener('click', function(){ loadEp(Math.min(cur + 1, EP.length - 1)); });
+  var want = null;
+  try { want = new URLSearchParams(location.search).get('ep'); } catch(e) {}
+  if(want){
+    for(var ei = 0; ei < EP.length; ei++){ if(EP[ei].id === want){ cur = ei; break; } }
+  }
+  renderTabs(); renderMeta(); resetState();
+  video.src = EP[cur].src; video.load();
+})();
+</script>
+</body>
+</html>
