@@ -3,14 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Гиды и чек-листы «Цифроулея» — коротко о деньгах, ИИ и самозанятости</title>
-<meta name="description" content="Библиотека коротких гидов «Цифроулея»: 7 признаков развода, НПД за 60 секунд, промпт для поста, ошибки контент-плана, проверка нейросетей и безопасность самозанятого.">
+<title>Гиды и чек-листы «Цифроулея» — 12 коротких разборов о деньгах, ИИ и самозанятости</title>
+<meta name="description" content="Библиотека из 12 коротких гидов «Цифроулея»: 7 признаков развода, НПД за 60 секунд, стоимость часа, промпт для поста, контент-план, проверка нейросетей, договор с заказчиком и безопасность платежей.">
 <meta name="theme-color" content="#07111f">
 <link rel="canonical" href="https://cifrouley.ru/guides.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307111f'/%3E%3Cpath d='M32 8 52 20v24L32 56 12 44V20Z' fill='%23ffb020'/%3E%3Cpath d='M32 16 45 24v16L32 48 19 40V24Z' fill='%23081424'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='900' font-size='26' fill='%23fff3cc'%3E%D0%A6%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="hub.css">
 <style>
-details.guide{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.032));border-radius:20px;padding:0 20px;margin-bottom:12px;transition:border-color .15s}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 18px}
+.filter{border:1px solid var(--line);background:var(--panel);color:#d7e5f2;border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+.filter:hover{border-color:rgba(255,176,32,.5);background:var(--panel2)}
+.filter.active{border-color:rgba(255,176,32,.75);background:rgba(255,176,32,.14);color:#ffe4ad}
+.filter span{color:var(--dim);font-weight:600;margin-left:4px}
+details.guide{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.032));border-radius:20px;padding:0 20px;margin-bottom:12px;transition:border-color .15s;scroll-margin-top:90px}
 details.guide:hover,details.guide[open]{border-color:rgba(255,176,32,.38)}
 details.guide summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;position:relative;font-weight:800;font-size:17px;line-height:1.35}
 details.guide summary::-webkit-details-marker{display:none}
@@ -20,7 +25,9 @@ details.guide .body{padding:0 0 18px;color:var(--muted);font-size:14.5px}
 details.guide .body p{margin-bottom:10px}
 details.guide .body b{color:#e8f1fa}
 .guide-num{display:inline-block;font-size:11.5px;color:var(--amber2);font-weight:800;letter-spacing:.7px;text-transform:uppercase;margin-bottom:4px}
+.guide-topic{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#7ff3e4;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.28);padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:2px}
 .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.no-res{display:none;color:var(--dim);font-size:14px}
 </style>
 </head>
 <body>
@@ -33,24 +40,48 @@ details.guide .body b{color:#e8f1fa}
       <a href="interactive.html">Интерактив</a>
       <a href="calc.html">Калькуляторы</a>
       <a class="active" href="guides.html">Гиды</a>
+      <a href="topics.html">Темы</a>
     </nav>
   </div>
 </header>
 <main class="wrap">
   <section class="hero">
-    <div class="kicker">Библиотека · 6 коротких гидов</div>
+    <div class="kicker">Библиотека · 12 коротких гидов</div>
     <h1>Полезное, которое <em>можно применить сегодня</em></h1>
-    <p class="lead">Без воды и обещаний дохода: чек-листы и инструкции по самозанятости, ИИ и безопасности. Раскрывайте нужный раздел — всё сохраняется в одном месте.</p>
+    <p class="lead">Без воды и обещаний дохода: чек-листы и инструкции по самозанятости, ИИ, безопасности и контенту. Выбирайте тему или раскрывайте нужный гид — всё сохраняется в одном месте.</p>
     <div class="quick">
-      <a class="btn btn-primary btn-sm" href="interactive.html">▶ Интерактивные видео</a>
+      <a class="btn btn-primary btn-sm" href="topics.html">🧭 Подборки по темам</a>
+      <a class="btn btn-ghost btn-sm" href="interactive.html">▶ Интерактивные видео</a>
       <a class="btn btn-ghost btn-sm" href="scam-game.html">🕵️ Игра «Развод или нет?»</a>
       <a class="btn btn-ghost btn-sm" href="calc.html">🧮 Калькуляторы</a>
     </div>
   </section>
 
   <section class="sec">
-    <details class="guide">
-      <summary><span class="guide-num">Гид 1 · Антиразвод</span><br>7 признаков того, что перед вами развод</summary>
+    <div class="filters" id="filters" role="tablist" aria-label="Фильтр гидов по теме">
+      <button type="button" class="filter active" data-topic="all">Все <span>12</span></button>
+      <button type="button" class="filter" data-topic="finance">Финансы <span>1</span></button>
+      <button type="button" class="filter" data-topic="ai">ИИ <span>3</span></button>
+      <button type="button" class="filter" data-topic="scam">Антиразвод <span>4</span></button>
+      <button type="button" class="filter" data-topic="tax">Налоги <span>2</span></button>
+      <button type="button" class="filter" data-topic="content">Контент <span>2</span></button>
+    </div>
+
+    <details class="guide" id="g7" data-topic="finance" open>
+      <summary><span class="guide-num">Гид 1 · Финансы</span><span class="guide-topic">Деньги</span><br>Сколько стоит ваш час: формула и 3 поправки</summary>
+      <div class="body">
+        <p><b>Формула:</b> желаемый доход в месяц ÷ оплачиваемые часы в месяц.</p>
+        <p>Хотите 80 000 ₽ и готовы работать 120 оплачиваемых часов — минимальная ставка ≈ 667 ₽/час. Считайте в <a href="calc.html" style="color:var(--amber2);font-weight:700;text-decoration:none">калькуляторе →</a></p>
+        <ul class="clean">
+          <li><b>Поправка 1: резерв на налог.</b> Для НПД добавьте 6% сверху: 667 → ≈ 710 ₽/час.</li>
+          <li><b>Поправка 2: неоплачиваемое время.</b> Переписка, поиск клиентов и правки не оплачиваются. Если оплачивается только 60% времени, ставка вырастает до ≈ 1 111 ₽/час.</li>
+          <li><b>Поправка 3: «тихие» месяцы.</b> Заложите 10–20% на отпуск, болезни и простои — иначе доход будет прыгать.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="guide" id="g1" data-topic="scam">
+      <summary><span class="guide-num">Гид 2 · Антиразвод</span><span class="guide-topic">Безопасность</span><br>7 признаков того, что перед вами развод</summary>
       <div class="body">
         <p>Проверяйте любое предложение по семи пунктам. Если совпало 2–3 — включайте осторожность, если больше — не платите.</p>
         <ul class="clean">
@@ -62,11 +93,12 @@ details.guide .body b{color:#e8f1fa}
           <li><b>Скрины вместо фактов</b> — доход «подтверждают» картинками из чата.</li>
           <li><b>Перевод на карту или крипту</b> без чека и возможности вернуть деньги.</li>
         </ul>
+        <p><a href="scam-game.html" style="color:var(--amber2);font-weight:700;text-decoration:none">Проверить себя в игре «Развод или нет?» →</a></p>
       </div>
     </details>
 
-    <details class="guide">
-      <summary><span class="guide-num">Гид 2 · Налоги</span><br>НПД за 60 секунд: ставки, вычет, лимит и чек</summary>
+    <details class="guide" id="g2" data-topic="tax">
+      <summary><span class="guide-num">Гид 3 · Налоги</span><span class="guide-topic">НПД</span><br>НПД за 60 секунд: ставки, вычет, лимит и чек</summary>
       <div class="body">
         <p><b>Ставки:</b> 4% с оплат от физлиц, 6% — от компаний и ИП.</p>
         <p><b>Вычет:</b> стартовые 10 000 ₽ уменьшают уже рассчитанный налог, пока не закончатся.</p>
@@ -76,18 +108,18 @@ details.guide .body b{color:#e8f1fa}
       </div>
     </details>
 
-    <details class="guide">
-      <summary><span class="guide-num">Гид 3 · ИИ для контента</span><br>Промпт, который делает черновик поста за 2 минуты</summary>
+    <details class="guide" id="g3" data-topic="ai">
+      <summary><span class="guide-num">Гид 4 · ИИ для контента</span><span class="guide-topic">ИИ</span><br>Промпт, который делает черновик поста за 2 минуты</summary>
       <div class="body">
         <p>Скопируйте шаблон и подставьте свои данные:</p>
         <div class="note" style="margin:8px 0 10px">«Ты — редактор. Тема: [тема]. Аудитория: [кто]. Напиши пост: заголовок-польза, 5 коротких пунктов, один призыв к действию. Без воды, обещаний дохода и штампов. Предложи 3 варианта».</div>
         <p>Затем выберите лучшие куски, перепишите своим голосом и <b>проверьте факты, цифры и имена</b>.</p>
-        <p><a href="interactive.html" style="color:var(--amber2);font-weight:700;text-decoration:none">Посмотреть интерактивный разбор →</a></p>
+        <p><a href="interactive.html?ep=ai" style="color:var(--amber2);font-weight:700;text-decoration:none">Посмотреть интерактивный разбор →</a></p>
       </div>
     </details>
 
-    <details class="guide">
-      <summary><span class="guide-num">Гид 4 · Контент</span><br>3 ошибки, из-за которых контент-план не работает</summary>
+    <details class="guide" id="g4" data-topic="content">
+      <summary><span class="guide-num">Гид 5 · Контент</span><span class="guide-topic">Контент</span><br>3 ошибки, из-за которых контент-план не работает</summary>
       <div class="body">
         <ul class="clean">
           <li><b>Темы «для всех».</b> Чем конкретнее аудитория и её боль, тем сильнее отклик.</li>
@@ -98,8 +130,8 @@ details.guide .body b{color:#e8f1fa}
       </div>
     </details>
 
-    <details class="guide">
-      <summary><span class="guide-num">Гид 5 · ИИ без иллюзий</span><br>Нейросеть ошибается: 3 привычки, которые спасают</summary>
+    <details class="guide" id="g5" data-topic="ai">
+      <summary><span class="guide-num">Гид 6 · ИИ без иллюзий</span><span class="guide-topic">ИИ</span><br>Нейросеть ошибается: 3 привычки, которые спасают</summary>
       <div class="body">
         <ul class="clean">
           <li><b>Проверяйте цифры.</b> Суммы, даты и проценты — только по первоисточнику.</li>
@@ -109,8 +141,29 @@ details.guide .body b{color:#e8f1fa}
       </div>
     </details>
 
-    <details class="guide">
-      <summary><span class="guide-num">Гид 6 · Безопасность</span><br>Самозанятый и сделка: договор, предоплата, чек</summary>
+    <details class="guide" id="g8" data-topic="ai">
+      <summary><span class="guide-num">Гид 7 · ИИ в работе</span><span class="guide-topic">ИИ</span><br>Где нейросеть экономит время, а где создаёт риск</summary>
+      <div class="body">
+        <p><b>Экономит время:</b></p>
+        <ul class="clean">
+          <li>черновики текстов, заголовков и описаний;</li>
+          <li>план статьи, поста или сценария ролика;</li>
+          <li>переработка длинного текста в короткие тезисы;</li>
+          <li>сортировка задач и шаблоны писем.</li>
+        </ul>
+        <p><b>Создаёт риск:</b></p>
+        <ul class="clean">
+          <li>цифры, даты, законы и «факты» без источника;</li>
+          <li>обещания дохода и гарантии результата;</li>
+          <li>чужие тексты и изображения без прав на использование;</li>
+          <li>персональные данные и коммерческая тайна в запросе.</li>
+        </ul>
+        <p>Правило простое: ИИ делает черновик, человек проверяет и отвечает за результат.</p>
+      </div>
+    </details>
+
+    <details class="guide" id="g6" data-topic="scam">
+      <summary><span class="guide-num">Гид 8 · Безопасность сделки</span><span class="guide-topic">Безопасность</span><br>Самозанятый и сделка: договор, предоплата, чек</summary>
       <div class="body">
         <ul class="clean">
           <li>Фиксируйте объём работ, сроки и стоимость в переписке или договоре.</li>
@@ -121,6 +174,65 @@ details.guide .body b{color:#e8f1fa}
         </ul>
       </div>
     </details>
+
+    <details class="guide" id="g9" data-topic="scam">
+      <summary><span class="guide-num">Гид 9 · Договор с заказчиком</span><span class="guide-topic">Безопасность</span><br>Что проверить в договоре до старта работы</summary>
+      <div class="body">
+        <p>Пять пунктов, которые стоит согласовать письменно до начала работы:</p>
+        <ul class="clean">
+          <li><b>Результат.</b> Что именно вы сдаёте: файл, текст, видео, таблица — и в каком формате.</li>
+          <li><b>Сроки и этапы.</b> Когда промежуточная версия, когда финал, сколько правок входит в цену.</li>
+          <li><b>Оплата.</b> Сумма, предоплата, сроки оплаты и что считается приёмкой работы.</li>
+          <li><b>Права.</b> Кому переходят права на результат и когда именно — после полной оплаты.</li>
+          <li><b>Конфиденциальность.</b> Какие данные нельзя разглашать и кому принадлежат материалы заказчика.</li>
+        </ul>
+        <p>Если заказчик отказывается письменно фиксировать объём и сумму — это повод насторожиться.</p>
+      </div>
+    </details>
+
+    <details class="guide" id="g10" data-topic="scam">
+      <summary><span class="guide-num">Гид 10 · Проверка доказательств</span><span class="guide-topic">Безопасность</span><br>Как проверить скриншоты дохода, отзывы и «кейсы»</summary>
+      <div class="body">
+        <ul class="clean">
+          <li><b>Скриншот — не доказательство.</b> Его легко подделать. Просите показать статистику вживую или найти следы проекта в открытых источниках.</li>
+          <li><b>Отзывы.</b> Проверьте, не оставлены ли они за один день и не повторяются ли одни и те же лица.</li>
+          <li><b>Кейсы без деталей.</b> «Заработал 300 000 ₽ за месяц» без ниши, вложений, расходов и периода — реклама, а не кейс.</li>
+          <li><b>Обратный поиск.</b> Фото и тексты отзывов можно поискать в интернете — часто это стоковые картинки и чужие истории.</li>
+        </ul>
+        <p><a href="scam-game.html" style="color:var(--amber2);font-weight:700;text-decoration:none">Потренироваться на 8 ситуациях →</a></p>
+      </div>
+    </details>
+
+    <details class="guide" id="g11" data-topic="content">
+      <summary><span class="guide-num">Гид 11 · Контент-план</span><span class="guide-topic">Контент</span><br>Контент-план на неделю за 20 минут</summary>
+      <div class="body">
+        <p>Пять шагов, чтобы не сидеть каждый день перед пустым экраном:</p>
+        <ul class="clean">
+          <li><b>1 цель недели.</b> Что должно измениться: подписки, переходы на сайт, заявки, продажи.</li>
+          <li><b>3–4 темы.</b> Одна боль аудитории, один миф, один практический разбор, один личный опыт.</li>
+          <li><b>Форматы.</b> 2 поста-текста, 2 коротких видео, 1 интерактив или вопрос подписчикам.</li>
+          <li><b>Призыв к действию.</b> У каждого материала — один понятный следующий шаг: сыграть, посчитать, прочитать.</li>
+          <li><b>Запас.</b> Держите 2–3 готовых поста в запасе, чтобы не срывать ритм из-за загрузки.</li>
+        </ul>
+        <p>Готовый шаблон на 30 дней — в PDF-продукте «Шаблон контент-плана» на <a href="/#products" style="color:var(--amber2);font-weight:700;text-decoration:none">главной</a>.</p>
+      </div>
+    </details>
+
+    <details class="guide" id="g12" data-topic="tax">
+      <summary><span class="guide-num">Гид 12 · Безопасность самозанятого</span><span class="guide-topic">НПД</span><br>Аккаунты, платежи и чеки: 5 правил</summary>
+      <div class="body">
+        <ul class="clean">
+          <li><b>Чек — сразу после оплаты.</b> Формируйте его в «Мой налог» и сохраняйте себе.</li>
+          <li><b>Отдельная карта для дела.</b> Не смешивайте личные и рабочие расходы — так проще считать доход и налог.</li>
+          <li><b>Пароли и 2FA.</b> Включайте двухфакторную защиту на почте, банке, «Госуслугах» и площадках. Коды из SMS никому не называйте.</li>
+          <li><b>Подозрительные ссылки.</b> Не вводите данные карты и паспорта на сайтах, которые пришли в личку.</li>
+          <li><b>Проверяйте лимит.</b> Следите за доходом: при приближении к 2,4 млн ₽ в год заранее решите, что делать дальше.</li>
+        </ul>
+        <p>Материал образовательный и не заменяет индивидуальную налоговую консультацию.</p>
+      </div>
+    </details>
+
+    <p class="no-res" id="noRes">По этой теме гидов пока нет — выберите другую.</p>
   </section>
 
   <section class="sec">
@@ -130,8 +242,42 @@ details.guide .body b{color:#e8f1fa}
 <footer class="site">
   <div class="wrap">
     <div>© 2026 Цифроулей · честные разборы без сказок</div>
-    <div class="links"><a href="/">Главная</a><a href="games.html">Игры</a><a href="interactive.html">Интерактив</a><a href="calc.html">Калькуляторы</a></div>
+    <div class="links"><a href="/">Главная</a><a href="games.html">Игры</a><a href="interactive.html">Интерактив</a><a href="calc.html">Калькуляторы</a><a href="topics.html">Темы</a></div>
   </div>
 </footer>
+<script>
+(function(){
+  var btns = document.querySelectorAll('.filter');
+  var guides = document.querySelectorAll('details.guide');
+  var noRes = document.getElementById('noRes');
+  function apply(topic){
+    var shown = 0;
+    guides.forEach(function(g){
+      var ok = topic === 'all' || g.getAttribute('data-topic') === topic;
+      g.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    if (noRes) noRes.style.display = shown ? 'none' : 'block';
+    btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-topic') === topic); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ apply(b.getAttribute('data-topic')); }); });
+  // открыть гид по якорю (#g3) и показать его тему
+  function openHash(){
+    var id = (location.hash || '').replace('#', '');
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') {
+      var topicOf = el.getAttribute('data-topic') || 'all';
+      apply(topicOf);
+      el.open = true;
+      try { el.scrollIntoView({behavior: 'smooth', block: 'start'}); } catch(e) {}
+    }
+  }
+  window.addEventListener('hashchange', openHash);
+  var params = {};
+  try { params = new URLSearchParams(location.search); } catch(e) {}
+  openHash();
+})();
+</script>
 </body>
 </html>

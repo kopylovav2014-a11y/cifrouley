@@ -96,7 +96,7 @@ h2{font-size:clamp(25px,3.4vw,36px);line-height:1.15;letter-spacing:-.7px;font-w
 .game-card::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;right:-70px;top:-70px;background:radial-gradient(circle,rgba(255,176,32,.2),transparent 68%);pointer-events:none}
 .game-card.teal::after{background:radial-gradient(circle,rgba(45,212,191,.2),transparent 68%)}
 .game-icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:rgba(255,176,32,.15);border:1px solid rgba(255,176,32,.3);margin-bottom:14px}
-.game-card.teal .game-icon{background:rgba(45,212,191,.13);border-color:rgba(45,212,191,.3)}
+.game-card.teal .game-icon,.game-icon.teal{background:rgba(45,212,191,.13);border-color:rgba(45,212,191,.3)}
 .game-card h3,.card h3{font-size:20px;margin-bottom:7px;letter-spacing:-.2px}
 .game-card p,.card p{color:var(--muted);font-size:14.5px}
 .card-link{margin-top:auto;padding-top:18px;color:var(--amber2);font-weight:800;font-size:14.5px}
@@ -186,6 +186,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:28px 0 36px;colo
       <a href="interactive.html">Интерактив</a>
       <a href="calc.html">Инструменты</a>
       <a href="guides.html">Гиды</a>
+      <a href="topics.html">Темы</a>
       <a href="#products">Продукты</a>
       <a class="btn btn-primary btn-sm" href="games.html">Начать с игры</a>
     </nav>
@@ -206,6 +207,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:28px 0 36px;colo
         <a class="btn btn-primary" href="games.html">🎮 Игры-проверки</a>
         <a class="btn btn-ghost" href="interactive.html">▶ Интерактивные видео</a>
         <a class="btn btn-ghost" href="guides.html">📚 Гиды</a>
+        <a class="btn btn-ghost" href="topics.html">🧭 Темы</a>
       </div>
       <div class="chips" aria-label="Коротко о проекте">
         <span class="chip"><b>3</b> игры-проверки</span>
@@ -332,6 +334,13 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:28px 0 36px;colo
         <h3>Игры-проверки</h3>
         <p>Квиз, «Миф или правда?» и новая игра «Развод или нет?». Без регистрации, с объяснениями после каждого ответа.</p>
         <span class="card-link">Выбрать игру →</span>
+      </a>
+      <a class="card" href="topics.html">
+        <div class="game-icon teal">🧭</div>
+        <span class="tag teal">5 тем</span>
+        <h3>Темы и подборки</h3>
+        <p>Антиразвод, НПД, финансы фрилансера, ИИ и контент: в каждой теме — гиды, игры, видео и калькуляторы в одном месте.</p>
+        <span class="card-link" style="color:#7ff3e4">Выбрать тему →</span>
       </a>
     </div>
   </section>
@@ -532,6 +541,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:28px 0 36px;colo
         <a href="interactive.html">Интерактив</a>
         <a href="calc.html">Калькуляторы</a>
         <a href="guides.html">Гиды</a>
+        <a href="topics.html">Темы</a>
       </div>
     </div>
   </div>
