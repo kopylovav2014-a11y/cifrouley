@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор промпта для поста — Цифроулей</title>
+<meta name="description" content="Бесплатный генератор промпта для поста: выберите площадку, тему, аудиторию, цель и тон — получите готовый промпт для нейросети. Работает в браузере, без регистрации.">
+<meta name="theme-color" content="#07111f">
+<link rel="canonical" href="https://cifrouley.ru/prompt-gen.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307111f'/%3E%3Cpath d='M32 8 52 20v24L32 56 12 44V20Z' fill='%23ffb020'/%3E%3Cpath d='M32 16 45 24v16L32 48 19 40V24Z' fill='%23081424'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='900' font-size='26' fill='%23fff3cc'%3E%D0%A6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="hub.css">
+<style>
+.gen-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:24px;padding:22px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--amber2);margin-bottom:6px}
+.field .hint{font-size:12px;color:var(--dim);margin-top:4px}
+textarea,input[type=text],select{background:rgba(7,17,31,.7);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 13px;font:inherit;width:100%;outline:none}
+textarea{min-height:64px;resize:vertical}
+textarea:focus,input[type=text]:focus,select:focus{border-color:rgba(255,176,32,.6);box-shadow:0 0 0 3px rgba(255,176,32,.12)}
+select option{background:#0b1c30;color:#f4f8fc}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gen-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.out{white-space:pre-wrap;word-break:break-word;background:rgba(7,17,31,.75);border:1px solid rgba(45,212,191,.3);border-radius:16px;padding:16px 18px;font-size:14.5px;line-height:1.5;color:#e9f2fb;min-height:220px}
+.out b{color:#ffd98a}
+.copy-note{min-height:20px;margin-top:8px;font-size:13px;color:var(--teal)}
+.panel h2{font-size:20px;margin-bottom:4px}
+.panel .lead2{color:var(--muted);font-size:14px;margin-bottom:14px}
+@media (max-width:900px){.gen-wrap{grid-template-columns:1fr}}
+@media (max-width:520px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="hex" aria-hidden="true"><span>Ц</span></span><span>Цифроулей</span></a>
+    <nav class="nav" aria-label="Навигация">
+      <a href="/">Главная</a>
+      <a href="games.html">Игры</a>
+      <a href="interactive.html">Интерактив</a>
+      <a href="calc.html">Калькуляторы</a>
+      <a href="guides.html">Гиды</a>
+      <a href="topics.html">Темы</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">Бесплатный инструмент · без регистрации</div>
+    <h1>Генератор промпта <em>для поста</em></h1>
+    <p class="lead">Выберите площадку, тему, аудиторию, цель и тон — а мы соберём готовый промпт для нейросети: со структурой, ограничениями и призывом к действию. Скопируйте его в свой чат с ИИ и доработайте черновик.</p>
+  </section>
+
+  <section class="sec">
+    <div class="gen-wrap">
+      <div class="panel">
+        <h2>Параметры поста</h2>
+        <p class="lead2">Поля можно менять — промпт обновится сам.</p>
+        <div class="field">
+          <label for="gPlatform">Площадка</label>
+          <select id="gPlatform">
+            <option value="vk">ВКонтакте — пост в сообществе</option>
+            <option value="dzen">Дзен — пост-статья</option>
+            <option value="tg">Telegram — пост в канале</option>
+            <option value="video">Rutube / VK Клипы — короткое видео</option>
+            <option value="universal">Универсальный текст</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="gTopic">Тема</label>
+          <input id="gTopic" type="text" value="как самозанятому считать налог НПД" maxlength="120">
+          <div class="hint">Конкретика лучше общих слов: «налог НПД на примере 100 000 ₽», а не «налоги».</div>
+        </div>
+        <div class="field">
+          <label for="gAud">Аудитория</label>
+          <input id="gAud" type="text" value="начинающие самозанятые и фрилансеры" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="gDetails">Что важно упомянуть <span style="text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted)">(необязательно)</span></label>
+          <textarea id="gDetails" maxlength="300" placeholder="Например: пример с 100 000 ₽, ставки 4% и 6%, вычет 10 000 ₽"></textarea>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="gGoal">Цель поста</label>
+            <select id="gGoal">
+              <option value="useful">Польза и сохранения</option>
+              <option value="trust">Доверие и подписка</option>
+              <option value="lead">Заявка / сообщение в личку</option>
+              <option value="sale">Мягкая продажа</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gTone">Тон</label>
+            <select id="gTone">
+              <option value="calm">Спокойный, экспертный</option>
+              <option value="friendly">Дружелюбный и простой</option>
+              <option value="strict">Строгий, деловой</option>
+              <option value="light">С лёгким юмором</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="gLen">Объём</label>
+            <select id="gLen">
+              <option value="short">Короткий</option>
+              <option value="mid" selected>Средний</option>
+              <option value="long">Подробный</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="gCta">Призыв к действию</label>
+            <select id="gCta">
+              <option value="auto">Подобрать под цель</option>
+              <option value="save">Сохранить пост</option>
+              <option value="comment">Написать в комментариях</option>
+              <option value="dm">Написать в сообщения</option>
+              <option value="sub">Подписаться</option>
+            </select>
+          </div>
+        </div>
+        <div class="gen-actions">
+          <button class="btn btn-primary" id="gMake" type="button">✨ Собрать промпт</button>
+          <button class="btn btn-ghost" id="gCopy" type="button">📋 Скопировать</button>
+        </div>
+        <div class="copy-note" id="gNote" aria-live="polite"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Ваш промпт</h2>
+        <p class="lead2">Вставьте его в ChatGPT, Алису, DeepSeek или другой ИИ. Затем проверьте факты и перепишите своим голосом.</p>
+        <div class="out" id="gOut" aria-live="polite"></div>
+        <div class="note teal" style="margin-top:14px">Промпт — это черновик, а не готовый результат. ИИ может ошибаться в цифрах и цитатах: проверяйте факты, не публикуйте без редактуры и не обещайте гарантированный доход.</div>
+        <div class="topic-actions">
+          <a class="btn btn-ghost btn-sm" href="guides.html#g3">Гид: промпт для поста →</a>
+          <a class="btn btn-ghost btn-sm" href="topics.html">Другие темы</a>
+          <a class="btn btn-ghost btn-sm" href="https://vk.com/market-244466694" target="_blank" rel="noopener">100 промптов в Маркете ВК</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="note">Генератор работает полностью в вашем браузере: введённые данные никуда не отправляются. Материал образовательный и не является индивидуальной консультацией.</div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>© 2026 Цифроулей · честные разборы без сказок</div>
+    <div class="links"><a href="/">Главная</a><a href="games.html">Игры</a><a href="calc.html">Калькуляторы</a><a href="guides.html">Гиды</a><a href="topics.html">Темы</a></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var PLATFORM = {
+    vk: "Формат: пост для сообщества ВКонтакте. Начни с заголовка-пользы в первой строке (до 60 знаков), затем 3–5 коротких абзацев или пунктов, один призыв к действию в конце и 3–5 хештегов. Без канцелярита, эмодзи — по минимуму.",
+    dzen: "Формат: пост-статья для Дзена. Заголовок-польза до 70 знаков, лид 1–2 абзаца, 3–5 подзаголовков с короткими абзацами, вывод и 3–5 хештегов. Пиши как короткую полезную статью, без воды.",
+    tg: "Формат: пост для Telegram-канала. Короткие абзацы по 1–2 предложения, живой разговорный стиль, без канцелярита, один призыв к действию и 3 хештега в конце.",
+    video: "Формат: сценарий вертикального короткого видео 20–45 секунд. Крючок в первые 2 секунды (вопрос или цифра), 3 тезиса по 1–2 предложения, призыв к действию. Отдельно укажи текст на экран (титры) для каждой сцены.",
+    universal: "Формат: универсальный экспертный пост: заголовок-польза, 3–5 коротких пунктов, один призыв к действию, 3–5 хештегов."
+  };
+  var GOAL = {
+    useful: "Цель: дать пользу, которую захочется сохранить и переслать.",
+    trust: "Цель: показать компетентность и честность, вызвать доверие.",
+    lead: "Цель: получить заявку или сообщение в личку — мягко, без давления.",
+    sale: "Цель: мягко подвести к продукту или услуге, без обещаний дохода."
+  };
+  var TONE = {
+    calm: "Тон: спокойный, экспертный, без кликбейта и «шок-контента».",
+    friendly: "Тон: дружелюбный и простой, как объяснение хорошему знакомому.",
+    strict: "Тон: строгий деловой, короткие чёткие формулировки.",
+    light: "Тон: спокойный с лёгким юмором, без панибратства и шуток над читателем."
+  };
+  var LEN = {
+    short: "Объём: коротко — 500–800 знаков (для видео — 20–30 секунд).",
+    mid: "Объём: средне — 900–1400 знаков (для видео — 30–45 секунд).",
+    long: "Объём: подробно — 1700–2400 знаков (для видео — 45–60 секунд)."
+  };
+  var CTA = {
+    save: "Призыв к действию: «Сохраните пост, чтобы не потерять».",
+    comment: "Призыв к действию: задать читателю простой вопрос и попросить ответить в комментариях.",
+    dm: "Призыв к действию: написать кодовое слово в сообщения (например: «ПЛАН» или «РАЗБОР»).",
+    sub: "Призыв к действию: подписаться и коротко сказать, что полезного будет дальше."
+  };
+  var GOAL_CTA = { useful: "save", trust: "sub", lead: "dm", sale: "dm" };
+
+  function build(){
+    var platform = $('gPlatform').value;
+    var topic = ($('gTopic').value || '').trim() || "тема поста";
+    var aud = ($('gAud').value || '').trim() || "широкая аудитория";
+    var details = ($('gDetails').value || '').trim();
+    var goal = $('gGoal').value;
+    var tone = $('gTone').value;
+    var len = $('gLen').value;
+    var ctaKey = $('gCta').value;
+    if (ctaKey === 'auto') ctaKey = GOAL_CTA[goal] || 'save';
+
+    var lines = [];
+    lines.push("Ты — редактор экспертного блога. Напиши " + (platform === 'video' ? "сценарий" : "пост") + " на русском языке.");
+    lines.push("");
+    lines.push("Тема: " + topic + ".");
+    lines.push("Аудитория: " + aud + ".");
+    if (details) lines.push("Обязательно упомяни: " + details + ".");
+    lines.push("");
+    lines.push(PLATFORM[platform]);
+    lines.push("");
+    lines.push("Структура: заголовок-польза → крючок 1–2 предложения → 3–5 коротких пунктов с конкретикой → честное ограничение (что зависит от действий читателя) → один призыв к действию → 3–5 хештегов.");
+    lines.push(GOAL[goal]);
+    lines.push(TONE[tone]);
+    lines.push(LEN[len]);
+    lines.push(CTA[ctaKey]);
+    lines.push("");
+    lines.push("Ограничения:");
+    lines.push("— Не выдумывай факты, цифры, даты и цитаты: если данных не хватает, помечай их [проверить].");
+    lines.push("— Не обещай гарантированный доход и «лёгкие деньги»; пиши честно: результат зависит от действий.");
+    lines.push("— Не используй кликбейт, спам и чужие тексты.");
+    lines.push("— Если тема про налоги, финансы или право — добавь оговорку, что материал не является индивидуальной консультацией.");
+    lines.push("");
+    lines.push("В конце отдельно покажи: 1) 2 альтернативных заголовка; 2) какие факты и цифры нужно проверить перед публикацией.");
+    return lines.join("\n");
+  }
+
+  function render(){
+    $('gOut').textContent = build();
+    $('gNote').textContent = "";
+  }
+
+  ['gPlatform','gTopic','gAud','gDetails','gGoal','gTone','gLen','gCta'].forEach(function(id){
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('gMake').addEventListener('click', render);
+
+  $('gCopy').addEventListener('click', function(){
+    var text = $('gOut').textContent;
+    var note = $('gNote');
+    function done(ok){ note.textContent = ok ? 'Промпт скопирован — вставьте его в чат с нейросетью.' : 'Не удалось скопировать автоматически — выделите текст вручную.'; }
+    function fallback(){
+      try {
+        var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok);
+      } catch(e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+    } else { fallback(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
