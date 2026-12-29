@@ -135,13 +135,32 @@
 </footer>
 <script>
 (function(){
+  function manualCopy(text, noteEl){
+    var old = document.getElementById('copyModal'); if (old) old.parentNode.removeChild(old);
+    var box = document.createElement('div'); box.id = 'copyModal';
+    box.style.cssText = 'position:fixed;inset:0;z-index:999;background:rgba(7,17,31,.82);display:flex;align-items:center;justify-content:center;padding:18px';
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'width:min(680px,100%);background:#0b1c30;border:1px solid rgba(255,176,32,.5);border-radius:18px;padding:16px;color:#eef2fb;font-family:inherit';
+    wrap.innerHTML = '<div style="font-weight:800;margin-bottom:8px">Скопируйте текст: он уже выделен — нажмите Ctrl+C (или ⌘+C)</div>';
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.cssText = 'width:100%;height:260px;background:#07111f;color:#e7eff9;border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px;font:inherit;font-size:13.5px;line-height:1.45';
+    var close = document.createElement('button');
+    close.type = 'button'; close.textContent = 'Закрыть'; close.className = 'btn btn-ghost btn-sm'; close.style.marginTop = '10px';
+    close.addEventListener('click', function(){ box.parentNode.removeChild(box); noteEl.textContent = ''; });
+    box.addEventListener('click', function(e){ if (e.target === box) { box.parentNode.removeChild(box); } });
+    wrap.appendChild(ta); wrap.appendChild(close); box.appendChild(wrap); document.body.appendChild(box);
+    ta.focus(); ta.select();
+    noteEl.textContent = 'Текст выделен — нажмите Ctrl+C.';
+  }
   function copy(text, noteEl, okMsg){
-    function done(ok){ noteEl.textContent = ok ? okMsg : 'Не удалось скопировать — выделите текст вручную.'; }
+    function done(ok){ if (ok) noteEl.textContent = okMsg; else manualCopy(text, noteEl); }
     function fallback(){
+      var ok = false;
       try {
         var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok);
-      } catch(e) { done(false); }
+        document.body.appendChild(ta); ta.focus(); ta.select(); ok = document.execCommand('copy'); document.body.removeChild(ta);
+      } catch(e) { ok = false; }
+      done(ok);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
