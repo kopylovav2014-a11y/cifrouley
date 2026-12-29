@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест «Какой ты фрилансер?» — Цифроулей</title>
+<meta name="description" content="Бесплатный тест «Какой ты фрилансер?»: 6 вопросов — 4 архетипа (стратег-планировщик, осторожный эксперт, быстрый исполнитель, творец-экспериментатор) и полезные советы. Без регистрации.">
+<meta name="theme-color" content="#07111f">
+<link rel="canonical" href="https://cifrouley.ru/test-freelancer.html">
+<meta property="og:title" content="Тест «Какой ты фрилансер?» — Цифроулей">
+<meta property="og:description" content="6 вопросов — 4 архетипа фрилансера и советы, что подтянуть. Бесплатно, без регистрации.">
+<meta property="og:url" content="https://cifrouley.ru/test-freelancer.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307111f'/%3E%3Cpath d='M32 8 52 20v24L32 56 12 44V20Z' fill='%23ffb020'/%3E%3Cpath d='M32 16 45 24v16L32 48 19 40V24Z' fill='%23081424'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='900' font-size='26' fill='%23fff3cc'%3E%D0%A6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="hub.css">
+<style>
+.test-wrap{max-width:760px;margin:0 auto}
+.progress{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:14px 0 20px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--amber2));transition:width .25s}
+.qcard{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid var(--line);border-radius:24px;padding:24px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;color:var(--dim);font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:12px}
+.qtext{font-size:clamp(18px,2.4vw,22px);line-height:1.4;font-weight:600}
+.choices{display:grid;gap:10px;margin-top:20px}
+.choice{padding:15px 16px;border-radius:16px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-weight:700;font-size:15.5px;cursor:pointer;transition:transform .12s,border-color .15s,background .15s;display:flex;align-items:center;gap:12px;text-align:left;width:100%}
+.choice:hover{transform:translateY(-2px);border-color:rgba(255,176,32,.55);background:var(--panel2)}
+.choice .k{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,176,32,.14);color:var(--amber2);font-weight:900;font-size:14px}
+.result{text-align:center;padding:6px 0 4px}
+.result .icon{width:76px;height:76px;font-size:38px;margin:0 auto 14px;border-radius:22px}
+.result h2{font-size:clamp(24px,3.6vw,34px);letter-spacing:-.5px;margin-bottom:6px}
+.result .tagline{color:var(--amber2);font-weight:800;font-size:16.5px;margin-bottom:10px}
+.result p{color:var(--muted);max-width:600px;margin:0 auto}
+.result .box{text-align:left;margin-top:18px;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:16px 18px}
+.result .box h3{font-size:15px;text-transform:uppercase;letter-spacing:.5px;color:var(--amber);margin-bottom:8px}
+.result .box ul{list-style:none;display:grid;gap:6px}
+.result .box li{font-size:14.5px;color:var(--muted);padding-left:16px;position:relative}
+.result .box li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.result .actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.copy-note{margin-top:10px;color:var(--teal);font-size:13px;min-height:18px}
+.rankline{margin-top:12px;color:var(--dim);font-size:13px}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.qcard.anim{animation:fade .2s ease}
+@media (max-width:560px){.qcard{padding:19px}.choice{font-size:14.5px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="hex" aria-hidden="true"><span>Ц</span></span><span>Цифроулей</span></a>
+    <nav class="nav" aria-label="Навигация">
+      <a href="/">Главная</a>
+      <a class="active" href="games.html">Игры</a>
+      <a href="interactive.html">Интерактив</a>
+      <a href="calc.html">Калькуляторы</a>
+      <a href="guides.html">Гиды</a>
+      <a href="topics.html">Темы</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" style="text-align:center;padding-bottom:4px">
+    <div class="kicker">Тест · 6 вопросов · 4 архетипа</div>
+    <h1 style="font-size:clamp(30px,4.6vw,46px)">Какой ты <em>фрилансер?</em></h1>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Ответьте на 6 коротких вопросов о том, как вы работаете, считаете деньги и обращаетесь с рисками. В конце — ваш архетип, сильные стороны и то, что поможет вырасти.</p>
+  </section>
+
+  <div class="test-wrap">
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div class="qcard" id="card"></div>
+    <div class="small" style="text-align:center;margin-top:14px">Тест образовательный и создан для саморефлексии, а не для оценки вас как специалиста. Ответы остаются в вашем браузере.</div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div>© 2026 Цифроулей · <a href="games.html">Все игры и тесты</a></div>
+    <div class="links"><a href="/">Главная</a><a href="scam-game.html">Развод или нет?</a><a href="guides.html">Гиды</a><a href="calc.html">Калькуляторы</a></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var R = {
+    planner: {
+      icon: "🧭", title: "Стратег-планировщик",
+      tagline: "Вы видите работу как систему: цель → шаги → сроки.",
+      desc: "Вам проще, когда есть план и понятные приоритеты. Вы считаете деньги, держите в голове дедлайны и не любите импровизацию ради импровизации. Клиенты ценят вас за предсказуемость.",
+      strong: ["умеете разложить большую задачу на шаги", "считаете доходы, расходы и налоги заранее", "доводите начатое до конца"],
+      grow: ["оставляйте в плане место для эксперимента: не всё лучшее можно запланировать", "делегируйте рутину или автоматизируйте её, чтобы не утонуть в таблицах", "иногда достаточно черновика, чтобы начать, — не ждите идеального плана"],
+      help: [["guides.html#g11", "Гид «Контент-план на неделю»"], ["calc.html", "Калькулятор налога НПД и стоимости часа"], ["guides.html#g7", "Как считать стоимость часа"]]
+    },
+    guard: {
+      icon: "🛡️", title: "Осторожный эксперт",
+      tagline: "Вы замечаете риски раньше, чем они станут проблемой.",
+      desc: "Вы внимательны к деталям: договор, предоплата, реквизиты, чек — для вас не формальность, а способ спать спокойно. На вас можно положиться, но иногда проверка занимает больше времени, чем сама работа.",
+      strong: ["видите красные флаги в сделках и вакансиях", "проверяете факты и не верите обещаниям на слово", "аккуратно ведёте документы и оплату"],
+      grow: ["превратите проверку в короткий чек-лист на 5 минут — и двигайтесь дальше", "не отказывайтесь от хороших проектов только из-за неопределённости: фиксируйте условия в договоре", "учитесь быстрее принимать небольшие решения"],
+      help: [["scam-game.html", "Игра «Развод или нет?»"], ["guides.html#g9", "Гид «Что проверить в договоре»"], ["guides.html#g6", "Гид «Безопасность сделки»"]]
+    },
+    doer: {
+      icon: "⚡", title: "Быстрый исполнитель",
+      tagline: "Вы делаете, пока другие обсуждают.",
+      desc: "Вы быстро берётесь за задачу и доводите её до результата. Скорость, инициатива и практичность — ваши главные козыри. Главное — чтобы скорость работала на вас, а не превращалась в работу за спасибо.",
+      strong: ["быстро стартуете и не боитесь объёма", "умеете работать с дедлайнами", "легко осваиваете инструменты, которые ускоряют работу"],
+      grow: ["фиксируйте объём, цену и предоплату до старта — иначе скорость обесценится", "считайте стоимость часа: дешёвые заказы съедают время для дорогих", "оставляйте время на проверку фактов, особенно если используете нейросети"],
+      help: [["calc.html", "Калькулятор стоимости часа и налога НПД"], ["guides.html#g7", "Гид «Формула стоимости часа»"], ["guides.html#g4", "Гид «Ошибки контент-плана»"]]
+    },
+    maker: {
+      icon: "🎨", title: "Творец-экспериментатор",
+      tagline: "Вам интересно пробовать новое и находить неожиданные решения.",
+      desc: "Идеи и эксперименты — ваша стихия. Вы легко пробуете новые инструменты, нестандартно смотрите на задачи и заражаете интересом окружающих. Иногда сложнее всего — довести начатое до конца и посчитать экономику.",
+      strong: ["генерируете идеи и находите нестандартные ходы", "быстро адаптируетесь к новым инструментам", "не боитесь пробовать и ошибаться"],
+      grow: ["выбирайте 1–2 идеи в месяц и доводите до результата", "считайте время и деньги на эксперимент, чтобы хобби не съедало доход", "проверяйте факты и цифры за нейросетью — креатив не отменяет точности"],
+      help: [["topics.html", "Раздел «Темы» — 5 подборок"], ["guides.html#g3", "Гид «Промпт для поста»"], ["guides.html#g8", "Где ИИ экономит время"]]
+    }
+  };
+  var Q = [
+    { q: "Утро понедельника. С чего начинаете?", a: [
+      ["Составляю план на неделю и список задач", "planner"],
+      ["Проверяю счета, сроки и договоры", "guard"],
+      ["Беру первую задачу и делаю", "doer"],
+      ["Пробую новую идею или инструмент", "maker"]
+    ]},
+    { q: "Клиент просит «быстро, дёшево и как-нибудь». Ваш ответ?", a: [
+      ["«Давайте зафиксируем объём и этапы», — предлагаете план", "planner"],
+      ["«Сначала предоплата и договор», — говорите вы", "guard"],
+      ["«Ок, уже делаю», — отвечаете вы", "doer"],
+      ["«А давайте попробуем неожиданный формат»", "maker"]
+    ]},
+    { q: "Как у вас устроен учёт денег?", a: [
+      ["Таблица доходов, расходов и резервов", "planner"],
+      ["Главное — договор, чек и понятная оплата", "guard"],
+      ["Смотрю на остаток — и работаю дальше", "doer"],
+      ["Считаю в голове, зато вкладываюсь в идеи и инструменты", "maker"]
+    ]},
+    { q: "Нейросеть в работе — это для вас…", a: [
+      ["Помощник по чёткому регламенту", "planner"],
+      ["Источник ошибок, который нужно проверять", "guard"],
+      ["Ускоритель: черновик за минуту", "doer"],
+      ["Соавтор для нестандартных идей", "maker"]
+    ]},
+    { q: "Что для вас главное в проекте?", a: [
+      ["Чтобы всё шло по плану и цифры сходились", "planner"],
+      ["Чтобы без сюрпризов и рисков", "guard"],
+      ["Чтобы быстро получить результат", "doer"],
+      ["Чтобы было интересно и не как у всех", "maker"]
+    ]},
+    { q: "Идеальный рабочий день — какой он?", a: [
+      ["Разложить задачи по полочкам и закрыть список", "planner"],
+      ["Спокойно проверить документы и закрыть вопросы", "guard"],
+      ["Закрыть три задачи до обеда", "doer"],
+      ["Придумать и сразу попробовать что-то новое", "maker"]
+    ]}
+  ];
+  var idx = 0, picks = [];
+  var card = document.getElementById('card'), bar = document.getElementById('bar');
+  var KEYS = ['planner', 'guard', 'doer', 'maker'];
+
+  function render(){
+    var item = Q[idx];
+    bar.style.width = Math.round((idx / Q.length) * 100) + '%';
+    var html = '<div class="qmeta"><span>Вопрос ' + (idx + 1) + ' из ' + Q.length + '</span><span>Какой ты фрилансер?</span></div>' +
+      '<div class="qtext">' + item.q + '</div><div class="choices">';
+    item.a.forEach(function(a, i){
+      html += '<button class="choice" data-k="' + a[1] + '"><span class="k">' + (i + 1) + '</span><span>' + a[0] + '</span></button>';
+    });
+    html += '</div>';
+    card.innerHTML = html;
+    card.classList.remove('anim'); void card.offsetWidth; card.classList.add('anim');
+    card.querySelectorAll('.choice').forEach(function(b){
+      b.addEventListener('click', function(){
+        picks.push(b.dataset.k);
+        if (idx === Q.length - 1) { finish(); return; }
+        idx++; render(); window.scrollTo({top:0, behavior:'smooth'});
+      });
+    });
+  }
+
+  function finish(){
+    bar.style.width = '100%';
+    var score = { planner: 0, guard: 0, doer: 0, maker: 0 };
+    picks.forEach(function(k){ score[k]++; });
+    var best = picks[0], bestN = -1;
+    KEYS.forEach(function(k){
+      if (score[k] > bestN) { bestN = score[k]; best = k; }
+    });
+    // при равенстве побеждает архетип, который встретился в ответах раньше
+    var tied = KEYS.filter(function(k){ return score[k] === bestN; });
+    if (tied.length > 1) {
+      for (var i = 0; i < picks.length; i++) {
+        if (tied.indexOf(picks[i]) !== -1) { best = picks[i]; break; }
+      }
+    }
+    var r = R[best];
+    var helpHtml = r.help.map(function(h){
+      return '<li><a href="' + h[0] + '" style="color:var(--amber2);font-weight:700;text-decoration:none">' + h[1] + ' →</a></li>';
+    }).join('');
+    var shareText = 'Мой результат теста «Какой ты фрилансер?» — ' + r.icon + ' ' + r.title + '. А ты кто? Пройди тест: cifrouley.ru/test-freelancer.html #Цифроулей';
+    card.innerHTML = '<div class="result">' +
+      '<div class="kicker" style="margin-bottom:10px">Ваш результат</div>' +
+      '<div class="icon">' + r.icon + '</div>' +
+      '<h2>' + r.title + '</h2>' +
+      '<div class="tagline">' + r.tagline + '</div>' +
+      '<p>' + r.desc + '</p>' +
+      '<div class="box"><h3>Сильные стороны</h3><ul>' + r.strong.map(function(s){ return '<li>' + s + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="box"><h3>Что поможет вырасти</h3><ul>' + r.grow.map(function(s){ return '<li>' + s + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="box"><h3>Полезные материалы</h3><ul>' + helpHtml + '</ul></div>' +
+      '<div class="rankline">Ваши ответы: 🧭 ' + score.planner + ' · 🛡️ ' + score.guard + ' · ⚡ ' + score.doer + ' · 🎨 ' + score.maker + '</div>' +
+      '<div class="actions">' +
+        '<button class="btn btn-primary" id="shareBtn">📋 Скопировать результат</button>' +
+        '<button class="btn btn-ghost" id="againBtn">↻ Пройти ещё раз</button>' +
+      '</div>' +
+      '<div class="copy-note" id="copyNote"></div>' +
+      '<div class="actions" style="margin-top:12px">' +
+        '<a class="btn btn-ghost btn-sm" href="scam-game.html">🕵️ Игра «Развод или нет?»</a>' +
+        '<a class="btn btn-ghost btn-sm" href="games.html">Все игры и тесты</a>' +
+      '</div>' +
+    '</div>';
+
+    document.getElementById('shareBtn').addEventListener('click', function(){
+      var note = document.getElementById('copyNote');
+      function done(ok){ note.textContent = ok ? 'Скопировано! Вставьте в пост или комментарий.' : 'Не удалось скопировать — выделите текст вручную.'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText).then(function(){ done(true); }, function(){ fallbackCopy(); });
+      } else { fallbackCopy(); }
+      function fallbackCopy(){
+        try {
+          var ta = document.createElement('textarea'); ta.value = shareText; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok);
+        } catch(e) { done(false); }
+      }
+    });
+    document.getElementById('againBtn').addEventListener('click', function(){
+      idx = 0; picks = []; render(); window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
